@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Моє хобі — музика · Практична робота № 18</title>
+<style>
+:root{--bg:#F5F0FA;--ink:#30243C;--primary:#76558E;--muted:#62576B;--white:#FFFFFF;--line:#E5DBEA;--pale:#EDE2F3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9e3ee;color:var(--ink);font-family:Arial, sans-serif;font-size:17px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9c78ba;outline-offset:3px}
+a:hover{text-decoration:underline}
+.screen{display:none;width:min(1200px,100%);min-height:760px;position:relative;margin:22px auto;background:var(--bg);flex-direction:column;border-radius:20px;overflow:hidden;box-shadow:0 12px 38px #30243c10}
+.screen.active{display:flex}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 56px;background:var(--white);border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:19px;white-space:nowrap}
+.logo .symbol{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;color:white;background:var(--primary);font-size:25px}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{color:var(--muted);font-size:15px;font-weight:700;padding:10px 0;position:relative}
+.nav .current{color:var(--primary)}
+.nav .current:after{position:absolute;bottom:1px;left:0;right:0;height:2px;background:var(--primary);content:""}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid transparent;min-height:44px;padding:11px 20px;border-radius:10px;font-weight:700;font-size:16px;line-height:1.3;white-space:nowrap;cursor:pointer}
+.btn.primary{color:white;background:var(--primary)}
+.btn.secondary{color:var(--primary);border-color:var(--primary);background:white}
+.btn.small{padding:8px 15px;min-height:38px;font-size:14px}
+.btn:hover{text-decoration:none;filter:brightness(.96)}
+main.content{padding:38px 56px 32px;flex:1}
+h1,h2,h3,p{margin:0}
+h1{font-size:45px;line-height:1.12;letter-spacing:-1.2px}
+h2{font-size:29px;line-height:1.18;letter-spacing:-.4px}
+h3{font-size:20px;line-height:1.25}
+p{color:var(--muted)}
+.lead{font-size:19px;line-height:1.6;max-width:570px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:1.25px;text-transform:uppercase;color:var(--primary);margin-bottom:12px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center}
+.hero-copy{padding:12px 0}
+.hero-copy h1{font-size:51px;max-width:545px}
+.hero-copy .lead{margin-top:17px}
+.button-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:23px}
+.piano-art{height:291px;position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#796093,#4d3565);display:flex;align-items:center;justify-content:center;color:white}
+.piano-art:before,.piano-art:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff35;border-radius:50%}
+.piano-art:before{right:-100px;top:-135px;box-shadow:0 0 0 34px #ffffff0d,0 0 0 68px #ffffff0a}
+.piano-art:after{left:-178px;bottom:-155px;box-shadow:0 0 0 30px #ffffff0a}
+.music-notes{position:absolute;left:36px;top:25px;color:#f0e3ff;font-size:42px;letter-spacing:12px;transform:rotate(-10deg)}
+.piano-caption{position:absolute;right:25px;bottom:18px;font-size:15px;color:#f1e8f8;letter-spacing:.4px}
+.keyboard{width:78%;height:126px;position:relative;border:10px solid #332542;border-radius:11px;background:#332542;display:flex;overflow:hidden;transform:rotate(-8deg);box-shadow:0 21px 24px #251b3d55}
+.key{flex:1;height:100%;background:#fffdfd;border:1px solid #b8a9c6;border-radius:0 0 5px 5px}
+.black-key{position:absolute;width:8%;height:62%;background:linear-gradient(#33283f,#19131d);border-radius:0 0 5px 5px;top:0;box-shadow:1px 3px 4px #0004}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);padding:22px;border-radius:14px;background:white}
+.card h3{margin:11px 0 7px}
+.card p{font-size:15px;line-height:1.55}
+.icon-square{height:42px;width:42px;display:flex;align-items:center;justify-content:center;color:var(--primary);background:var(--pale);border-radius:11px;font-size:25px;font-weight:700}
+.home-activities{margin-top:30px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:13px}
+.section-heading a{color:var(--primary);font-weight:700;font-size:15px}
+.footer{background:#fff;border-top:1px solid var(--line);padding:20px 56px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.footer .logo{font-size:14px;gap:6px}
+.footer .logo .symbol{height:26px;width:26px;border-radius:7px;font-size:18px}
+.socials{display:flex;gap:16px;align-items:center}
+.socials a{color:var(--primary);font-weight:700}
+.footer-caption{font-size:12px;white-space:nowrap}
+.subhead{margin-bottom:26px}
+.subhead .lead{margin-top:13px}
+.about-intro{display:grid;grid-template-columns:1fr .78fr;gap:26px;margin:0 0 22px;align-items:stretch}
+.about-intro .card{padding:25px 27px}
+.about-intro .card p{font-size:17px}
+.about-intro .card h2{margin-bottom:10px}
+.about-visual{background:#e9ddf1;border-radius:15px;position:relative;padding:23px 28px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.staff{display:flex;flex-direction:column;gap:14px;height:77px;justify-content:center;position:relative}
+.staff .line{height:1px;background:#bda3cc}
+.staff .note{position:absolute;color:var(--primary);font-weight:bold;font-size:58px;line-height:1}
+.staff .note:nth-of-type(6){left:14%;top:18px}.staff .note:nth-of-type(7){left:42%;top:-3px}.staff .note:nth-of-type(8){left:66%;top:28px}
+.about-visual strong{color:var(--primary);font-size:16px;margin-top:10px;text-align:center}
+.review-grid{margin-top:24px}
+.quote{font-size:36px;line-height:1;color:var(--primary);height:34px}
+.review-grid .card{padding:26px;min-height:200px;display:flex;flex-direction:column}
+.review-grid .card p{font-size:17px;margin-top:7px}
+.review-grid .person{margin-top:auto;padding-top:20px;color:var(--primary);font-size:14px;font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+.review-call{margin-top:26px;background:var(--pale);border-radius:14px;padding:22px 25px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start}
+.contact-box{padding:22px 26px}
+.contact-item{display:flex;align-items:center;gap:14px;padding:14px 0}
+.contact-item+ .contact-item{border-top:1px solid var(--line)}
+.contact-item small{font-size:12px;color:var(--muted);display:block}
+.contact-item strong{font-size:17px}
+.contact-box .note{margin-top:13px;font-size:13px}
+.form{padding:21px 25px}
+.form>h2{font-size:25px;margin-bottom:14px}
+.form .row{display:flex;gap:12px}
+.form .row label{flex:1}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:12px;color:var(--ink)}
+input,textarea{display:block;width:100%;padding:10px 12px;border:1px solid #cfc1d8;border-radius:7px;font:15px Arial,sans-serif;color:var(--ink);background:white;margin-top:5px}
+textarea{resize:vertical;min-height:80px}
+.form .note{margin-top:8px}
+.thanks{max-width:700px;margin:auto;text-align:center;padding:55px 40px}
+.thanks .checkmark{width:74px;height:74px;margin:0 auto 23px;border-radius:50%;background:var(--pale);display:grid;place-items:center;color:var(--primary);font-size:39px;font-weight:700}
+.thanks h1{font-size:45px;margin-bottom:16px}
+.thanks .lead{margin:0 auto}
+.thanks .button-row{justify-content:center}
+.docscreen{background:white}
+.doc-top{padding:30px 56px 22px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.doc-top .kicker{margin-bottom:8px}
+.doc-top h1{font-size:38px}
+.doc-top .btn{margin-top:12px}
+.doc-main{padding:25px 56px 26px;flex:1}
+.doc-main h2{font-size:25px;margin-bottom:13px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:25px}
+.swatch{overflow:hidden;border-radius:12px;border:1px solid var(--line);background:white}
+.swatch .color{height:62px;border-bottom:1px solid var(--line)}
+.swatch .swatch-text{padding:11px 13px}
+.swatch strong{font-size:15px;display:block}
+.swatch p{font-size:13px;line-height:1.4;margin-top:4px}
+.doc-cols{display:grid;grid-template-columns:1.18fr .82fr;gap:26px}
+.doc-col{background:var(--bg);border-radius:14px;padding:21px 24px}
+.type-sample{display:flex;justify-content:space-between;gap:15px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.type-sample:first-of-type{border-top:0}
+.type-sample p{font-size:13px;text-align:right;white-space:nowrap}
+.sample-heading{font-size:30px;font-weight:700;line-height:1.2}
+.sample-text{font-size:17px;line-height:1.4}
+.icons-list{display:grid;gap:9px}
+.icons-list .entry{display:flex;align-items:center;gap:12px}
+.icons-list .icon-square{width:35px;height:35px;font-size:21px;flex-shrink:0}
+.icons-list p{font-size:14px;line-height:1.25}
+.doc-bottom{padding:18px 56px;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--muted);font-size:13px}
+.doc-bottom a{color:var(--primary);font-weight:700}
+.instructions{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:20px}
+.steps,.verification{border:1px solid var(--line);border-radius:13px;padding:23px 26px;background:white}
+.steps ol{margin:0;padding-left:24px;color:var(--muted)}
+.steps li{padding:6px 0;font-size:15px}
+.verification ul{list-style:none;margin:0;padding:0}
+.verification li{font-size:15px;display:flex;gap:9px;padding:7px 0;color:var(--muted)}
+.verification .tick{color:var(--primary);font-weight:bold}
+.flow-map{display:flex;align-items:center;justify-content:center;gap:8px;margin:17px 0 20px;flex-wrap:wrap}
+.flow-map a{background:var(--pale);border:1px solid var(--line);color:var(--ink);padding:11px 13px;font-weight:700;border-radius:8px;font-size:15px}
+.flow-map .arr{color:var(--primary);font-size:19px;font-weight:bold}
+.final-note{padding:15px 19px;border-radius:12px;background:var(--bg);color:var(--muted);font-size:14px;line-height:1.5}
+.final-note strong{color:var(--ink)}
+@media(max-width:850px){
+  .screen{margin:0;width:100%;border-radius:0;min-height:100vh}.topbar{height:auto;flex-wrap:wrap;padding:15px 22px;gap:10px}.nav{gap:18px;order:3;width:100%;flex-wrap:wrap}
+  main.content,.doc-main{padding:25px 22px}.hero,.about-intro,.contact-grid,.doc-cols,.instructions{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero-copy h1{font-size:40px}.piano-art{height:240px}.footer,.doc-bottom{padding:18px 22px}.palette{grid-template-columns:repeat(2,1fr)}.doc-top{padding:25px 22px}.review-call{flex-direction:column;align-items:flex-start}.form .row{display:block}.footer-caption{white-space:normal}
+}
+@page{size:12.5in 8in;margin:0}
+@media print{
+  html,body{background:white;width:1200px;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .screen{display:flex!important;width:1200px;height:768px;min-height:768px;max-height:768px;margin:0;border-radius:0;box-shadow:none;break-after:page;page-break-after:always;overflow:hidden;flex:none}
+  .screen:last-child{break-after:auto;page-break-after:auto}
+  a:hover{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<!-- All screens exist in the document; browser hash routing shows one at a time; print shows every screen. -->
+<section class="screen active" id="home" aria-label="Головна">
+<header class="topbar"><a class="logo" href="#home"><span class="symbol">♫</span>Моє хобі — музика</a><nav class="nav" aria-label="Головне меню"><a class="current" href="#home">Головна</a><a href="#about">Про мене</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a></nav><a class="btn primary small" href="#contacts">Написати мені</a></header>
+<main class="content">
+<div class="hero"><div class="hero-copy"><div class="kicker">Музика у моєму житті</div><h1>Від перших нот до улюблених мелодій</h1><p class="lead">Привіт! Мене звати Софія. Я люблю музику, навчаюся грати на фортепіано та відкриваю для себе нові твори.</p><div class="button-row"><a class="btn primary" href="#about">Дізнатися більше</a><a class="btn secondary" href="#contacts">Зв’язатися зі мною</a></div></div>
+<div class="piano-art" role="img" aria-label="Стилізована клавіатура фортепіано на фіолетовому фоні"><div class="music-notes" aria-hidden="true">♫ ♪ ♫</div><div class="keyboard" aria-hidden="true"><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="black-key" style="left:7%"></div><div class="black-key" style="left:18%"></div><div class="black-key" style="left:40%"></div><div class="black-key" style="left:51%"></div><div class="black-key" style="left:62%"></div><div class="black-key" style="left:84%"></div></div><div class="piano-caption">Музика — частина мого життя</div></div></div>
+<div class="home-activities"><div class="section-heading"><h2>Мої захоплення</h2><a href="#about">Детальніше →</a></div><div class="cards"><div class="card"><span class="icon-square">♫</span><h3>Фортепіано</h3><p>Навчаюся грати та вдосконалюю майстерність.</p></div><div class="card"><span class="icon-square">♪</span><h3>Нові твори</h3><p>Вивчаю мелодії та знайомлюся з композиторами.</p></div><div class="card"><span class="icon-square">♬</span><h3>Улюблена музика</h3><p>Слухаю різні жанри та знаходжу натхнення.</p></div></div></div>
+</main>
+<footer class="footer"><a class="logo" href="#home"><span class="symbol">♫</span>Моє хобі — музика</a><span class="footer-caption">© 2026 Софія · 8 клас</span><div class="socials"><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="#design">Документація</a></div></footer>
+</section>
+<section class="screen" id="about" aria-label="Про мене">
+<header class="topbar"><a class="logo" href="#home"><span class="symbol">♫</span>Моє хобі — музика</a><nav class="nav" aria-label="Головне меню"><a href="#home">Головна</a><a class="current" href="#about">Про мене</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a></nav><a class="btn primary small" href="#contacts">Написати мені</a></header>
+<main class="content">
+<div class="subhead"><h1>Про мене</h1><p class="lead">Музика — моє улюблене захоплення та спосіб виражати емоції.</p></div>
+<div class="about-intro"><div class="card"><h2>Чому я люблю музику</h2><p>Гра на фортепіано допомагає мені розвивати творчі здібності, терпіння й уважність. Кожен новий твір — це можливість навчитися чогось нового та передати власний настрій.</p></div><div class="about-visual" role="img" aria-label="Музичні ноти на нотному стані"><div class="staff"><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span><span class="note">♪</span><span class="note">♫</span><span class="note">♪</span></div><strong>Творчість · Натхнення · Розвиток</strong></div></div>
+<div class="section-heading"><h2>Мої музичні захоплення</h2></div><div class="cards"><div class="card"><span class="icon-square">♫</span><h3>Гра на фортепіано</h3><p>Практикуюся, працюю над технікою та виразністю виконання.</p></div><div class="card"><span class="icon-square">♪</span><h3>Вивчення творів</h3><p>Читаю ноти, вивчаю ритм і поступово опановую нові мелодії.</p></div><div class="card"><span class="icon-square">♬</span><h3>Прослуховування музики</h3><p>Знайомлюся з різними стилями та надихаюся виконанням музикантів.</p></div></div>
+<div class="button-row"><a class="btn primary" href="#reviews">Переглянути відгуки</a><a class="btn secondary" href="#home">На головну</a></div>
+</main>
+<footer class="footer"><a class="logo" href="#home"><span class="symbol">♫</span>Моє хобі — музика</a><span class="footer-caption">© 2026 Софія · 8 клас</span><div class="socials"><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="#design">Документація</a></div></footer>
+</section>
+<section class="screen" id="reviews" aria-label="Відгуки">
+<header class="topbar"><a class="logo" href="#home"><span class="symbol">♫</span>Моє хобі — музика</a><nav class="nav" aria-label="Головне меню"><a href="#home">Головна</a><a href="#about">Про мене</a><a class="current" href="#reviews">Відгуки</a><a href="#contacts">Контакти</a></nav><a class="btn primary small" href="#contacts">Написати мені</a></header>
+<main class="content">
+<div class="subhead"><h1>Відгуки</h1><p class="lead">Приклади того, як на сайті можуть виглядати відгуки про музичне захоплення.</p></div>
+<div class="cards review-grid"><article class="card"><div class="quote">“</div><p>Мені подобається, як Софія передає настрій музичного твору. Бажаю нових творчих досягнень!</p><div class="person">Приклад відгуку слухача</div></article><article class="card"><div class="quote">“</div><p>Захоплює її наполегливість і бажання вивчати нові мелодії. Музика справді надихає!</p><div class="person">Приклад відгуку однокласниці</div></article><article class="card"><div class="quote">“</div><p>Сайт має приємне оформлення. Легко знайти інформацію та дізнатися більше про улюблене хобі.</p><div class="person">Приклад відгуку відвідувача</div></article></div>
+<p class="note" style="margin-top:15px">Ці відгуки створені як умовні приклади для навчального макета.</p>
+<div class="review-call"><div><h2>Маєш запитання або побажання?</h2><p style="margin-top:6px">Поділися своїми враженнями у формі зворотного зв'язку.</p></div><a class="btn primary" href="#contacts">Написати відгук</a></div>
+</main>
+<footer class="footer"><a class="logo" href="#home"><span class="symbol">♫</span>Моє хобі — музика</a><span class="footer-caption">© 2026 Софія · 8 клас</span><div class="socials"><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="#design">Документація</a></div></footer>
+</section>
+<section class="screen" id="contacts" aria-label="Контакти">
+<header class="topbar"><a class="logo" href="#home"><span class="symbol">♫</span>Моє хобі — музика</a><nav class="nav" aria-label="Головне меню"><a href="#home">Головна</a><a href="#about">Про мене</a><a href="#reviews">Відгуки</a><a class="current" href="#contacts">Контакти</a></nav><a class="btn primary small" href="#contacts">Написати мені</a></header>
+<main class="content">
+<div class="subhead"><h1>Контакти</h1><p class="lead">Форма для запитань, ідей та відгуків про мій музичний проєкт.</p></div>
+<div class="contact-grid">
+<div class="card contact-box"><h2>Зв’язатися зі мною</h2><div class="contact-item"><span class="icon-square">✉</span><div><small>Електронна пошта</small><strong>music@example.com</strong></div></div><div class="contact-item"><span class="icon-square">☎</span><div><small>Телефон</small><strong>+380 XX XXX XX XX</strong></div></div><div class="contact-item"><span class="icon-square">♫</span><div><small>Соціальні мережі</small><strong><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></strong></div></div><p class="note">Контакти умовні. Реальні особисті дані не використовуються.</p></div>
+<form class="card form" id="feedback"><h2>Написати повідомлення</h2><div class="row"><label>Ім'я<input name="name" autocomplete="off" placeholder="Ваше ім’я" required></label><label>Email<input type="email" name="email" autocomplete="off" placeholder="name@example.com" required></label></div><label>Повідомлення<textarea name="message" placeholder="Ваше повідомлення" required></textarea></label><a class="btn primary" id="send" href="#thanks">Надіслати (демо)</a><p class="note">Це тестова форма: дані не надсилаються і не зберігаються.</p></form>
+</div>
+</main>
+<footer class="footer"><a class="logo" href="#home"><span class="symbol">♫</span>Моє хобі — музика</a><span class="footer-caption">© 2026 Софія · 8 клас</span><div class="socials"><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="#design">Документація</a></div></footer>
+</section>
+<section class="screen" id="thanks" aria-label="Підтвердження дії">
+<header class="topbar"><a class="logo" href="#home"><span class="symbol">♫</span>Моє хобі — музика</a><nav class="nav" aria-label="Головне меню"><a href="#home">Головна</a><a href="#about">Про мене</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a></nav><a class="btn primary small" href="#contacts">Написати мені</a></header>
+<main class="content" style="display:flex"><div class="thanks"><div class="checkmark">✓</div><div class="kicker">Демонстрація роботи форми</div><h1>Дякую за повідомлення!</h1><p class="lead">Перехід до екрана підтвердження працює. У навчальному прототипі повідомлення не надсилається.</p><div class="button-row"><a class="btn primary" href="#home">На головну</a><a class="btn secondary" href="#contacts">До контактів</a></div></div></main>
+<footer class="footer"><a class="logo" href="#home"><span class="symbol">♫</span>Моє хобі — музика</a><span class="footer-caption">© 2026 Софія · 8 клас</span><div class="socials"><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="#design">Документація</a></div></footer>
+</section>
+<section class="screen docscreen" id="design" aria-label="Документація: дизайн">
+<div class="doc-top"><div><div class="kicker">Практична робота № 18 · Інформатика · 8 клас</div><h1>Документація: дизайн сайту</h1><p style="margin-top:8px">Інформаційний продукт «Моє хобі — музика» · Софія</p></div><a class="btn secondary small" href="#home">До прототипу</a></div>
+<div class="doc-main"><h2>Палітра кольорів</h2><div class="palette">
+<div class="swatch"><div class="color" style="background:#76558E"></div><div class="swatch-text"><strong>#76558E</strong><p>Акцент, кнопки, логотип</p></div></div>
+<div class="swatch"><div class="color" style="background:#F5F0FA"></div><div class="swatch-text"><strong>#F5F0FA</strong><p>Основний фон сайту</p></div></div>
+<div class="swatch"><div class="color" style="background:#30243C"></div><div class="swatch-text"><strong>#30243C</strong><p>Заголовки, основний текст</p></div></div>
+<div class="swatch"><div class="color" style="background:#62576B"></div><div class="swatch-text"><strong>#62576B</strong><p>Пояснення, другорядний текст</p></div></div>
+<div class="swatch"><div class="color" style="background:#FFFFFF"></div><div class="swatch-text"><strong>#FFFFFF</strong><p>Картки, шапка, футер</p></div></div>
+</div>
+<div class="doc-cols"><div class="doc-col"><h2>Шрифти: Arial</h2><div class="type-sample"><div class="sample-heading">Музика — моє хобі</div><p>Arial Bold · H1<br>45–51 px</p></div><div class="type-sample"><h2 style="margin:0;font-size:24px">Мої захоплення</h2><p>Arial Bold · H2<br>25–29 px</p></div><div class="type-sample"><div class="sample-text">Музика надихає на творчість.</div><p>Arial Regular<br>15–19 px</p></div><div class="type-sample"><a class="btn primary small" href="#contacts">Написати мені</a><p>Arial Bold · кнопки<br>14–16 px</p></div></div>
+<div class="doc-col"><h2>Іконки та їх призначення</h2><div class="icons-list"><div class="entry"><span class="icon-square">♫</span><p><strong>Нота</strong> — логотип і музична тематика.</p></div><div class="entry"><span class="icon-square">♪</span><p><strong>Нота</strong> — розділ нових творів.</p></div><div class="entry"><span class="icon-square">✉</span><p><strong>Конверт</strong> — електронна пошта.</p></div><div class="entry"><span class="icon-square">☎</span><p><strong>Телефон</strong> — контактна інформація.</p></div><div class="entry"><span class="icon-square">✓</span><p><strong>Позначка</strong> — підтвердження дії.</p></div></div></div></div>
+</div>
+<div class="doc-bottom"><span>Сайт: «Моє хобі — музика»</span><a href="#guide">Інструкція та перевірка →</a></div>
+</section>
+<section class="screen docscreen" id="guide" aria-label="Документація: інструкція та перевірка">
+<div class="doc-top"><div><div class="kicker">Практична робота № 18 · Інформатика · 8 клас</div><h1>Інструкція та завершення роботи</h1><p style="margin-top:8px">Як взаємодіяти з інтерактивним прототипом</p></div><a class="btn secondary small" href="#design">До палітри</a></div>
+<div class="doc-main">
+<div class="instructions"><div class="steps"><h2>Інструкція користувача</h2><ol><li>На головному екрані натисніть «Дізнатися більше», щоб відкрити розділ «Про мене».</li><li>Кнопки меню ведуть до головної сторінки, відгуків і контактів.</li><li>Натисніть «Написати мені», щоб переглянути форму.</li><li>У HTML-версії заповніть тестові поля. У PDF натисніть «Надіслати (демо)» для переходу до підтвердження.</li><li>Кнопка «На головну» повертає до початкового екрана.</li></ol></div>
+<div class="verification"><h2>Остаточна перевірка</h2><ul><li><span class="tick">✓</span>Усі секції мають логічну структуру.</li><li><span class="tick">✓</span>Додано контакти, відгуки та футер.</li><li><span class="tick">✓</span>Оформлено палітру, шрифти й іконки.</li><li><span class="tick">✓</span>Наявні переходи між екранами.</li><li><span class="tick">✓</span>Збережено результат у форматі PDF.</li></ul></div></div>
+<h2>Схема переходів</h2><div class="flow-map" aria-label="Схема переходів"><a href="#home">Головна</a><span class="arr">→</span><a href="#about">Про мене</a><span class="arr">→</span><a href="#reviews">Відгуки</a><span class="arr">→</span><a href="#contacts">Контакти</a><span class="arr">→</span><a href="#thanks">Підтвердження</a></div>
+<div class="final-note"><strong>Висновок:</strong> я завершила дизайн музичного сайту, створила інтерактивний прототип із переходами між екранами та підготувала документацію інформаційного продукту. Контакти, відгуки й соціальні посилання демонстраційні; персональні дані не використовуються.</div>
+</div>
+<div class="doc-bottom"><span>Результат практичної роботи № 18 · Софія</span><a href="#home">Повернутися до головної сторінки</a></div>
+</section>
+<script>
+const allowed=['home','about','reviews','contacts','thanks','design','guide'];
+function showPage(){let id=location.hash.slice(1)||'home';if(!allowed.includes(id))id='home';document.querySelectorAll('.screen').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo(0,0);}
+window.addEventListener('hashchange',showPage);showPage();
+const form=document.getElementById('feedback'),send=document.getElementById('send');
+send.addEventListener('click',e=>{e.preventDefault();if(form.reportValidity()){form.reset();location.hash='thanks';}});
+form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity()){form.reset();location.hash='thanks';}});
+</script></body></html>
